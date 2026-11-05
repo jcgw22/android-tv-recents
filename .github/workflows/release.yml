@@ -1,0 +1,57 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-java@77dd5b2ce225ea11469928ac317850245a74ae78 # v6.2.0
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Check the tag matches module.prop
+        run: |
+          version="$(sed -n 's/^version=//p' module/module.prop)"
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match module.prop version $version"
+            exit 1
+          fi
+      - name: Check the release notes exist
+        run: test -s "docs/releases/$GITHUB_REF_NAME.md"
+      - name: Test double-press detection
+        run: tests/homewatch_test.sh
+      - name: Build
+        env:
+          SIGNING_KEYSTORE_B64: ${{ secrets.SIGNING_KEYSTORE_B64 }}
+          SIGNING_PASSWORD: ${{ secrets.SIGNING_PASSWORD }}
+        run: |
+          if [ -z "$SIGNING_KEYSTORE_B64" ] || [ -z "$SIGNING_PASSWORD" ]; then
+            echo "::error::Release signing secrets are not set"
+            exit 1
+          fi
+          export SIGNING_KEYSTORE="$RUNNER_TEMP/release.p12"
+          echo "$SIGNING_KEYSTORE_B64" | base64 -d > "$SIGNING_KEYSTORE"
+          ./build.sh
+          rm -f "$SIGNING_KEYSTORE"
+      - name: Verify module
+        run: python3 tests/verify_module.py out/tvrecents-*.zip
+      - name: Generate checksums
+        working-directory: out
+        run: sha256sum tvrecents-*.zip > SHA256SUMS
+      - name: Create a draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          flags=(--draft --verify-tag --title "$GITHUB_REF_NAME" --notes-file "docs/releases/$GITHUB_REF_NAME.md")
+          case "$GITHUB_REF_NAME" in *-*) flags+=(--prerelease) ;; esac
+          gh release create "$GITHUB_REF_NAME" out/tvrecents-*.zip out/SHA256SUMS "${flags[@]}"

@@ -1,0 +1,6 @@
+id=tvrecents
+name=TV Recents
+version=0.1.0-alpha.1
+versionCode=7
+author=jcgw22
+description=Recent apps switcher for Android TV, based on AOSP's TV Recents. Double-press Home to open. Requires root.

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<dev.tvrecents.TaskCard xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content" android:layout_height="wrap_content"
+    android:orientation="vertical" android:clipChildren="false" android:clipToPadding="false">
+    <LinearLayout android:id="@+id/info" android:layout_width="@dimen/card_width" android:layout_height="wrap_content">
+        <TextView android:id="@+id/title" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:singleLine="true" android:ellipsize="end" android:fontFamily="sans-serif"
+            android:textColor="@color/title_text" android:textSize="@dimen/title_text"
+            android:shadowColor="@color/text_shadow" android:shadowRadius="5"
+            android:paddingStart="@dimen/text_pad_start" android:layout_marginBottom="@dimen/text_pad_bottom"/>
+    </LinearLayout>
+    <FrameLayout android:id="@+id/thumb_frame" android:layout_width="@dimen/card_width"
+        android:layout_height="@dimen/screenshot_height" android:background="@drawable/thumb_bg">
+        <ImageView android:id="@+id/thumb" android:layout_width="match_parent" android:layout_height="match_parent"
+            android:scaleType="centerCrop" android:visibility="gone"/>
+        <ImageView android:id="@+id/banner" android:layout_width="@dimen/fallback_banner_w"
+            android:layout_height="@dimen/fallback_banner_h" android:layout_gravity="center"
+            android:scaleType="fitCenter" android:visibility="gone"/>
+    </FrameLayout>
+    <ImageView android:id="@+id/dismiss_icon" android:layout_width="@dimen/dismiss_icon_size"
+        android:layout_height="@dimen/dismiss_icon_size" android:layout_gravity="center_horizontal"
+        android:layout_marginTop="@dimen/dismiss_icon_top" android:layout_marginBottom="@dimen/dismiss_icon_bottom"
+        android:alpha="0" android:src="@drawable/dismiss_icon"/>
+    <TextView android:id="@+id/dismiss_text" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal" android:text="@string/dismiss" android:textSize="12sp"
+        android:fontFamily="sans-serif-light" android:textColor="@color/dismiss_text" android:alpha="0"/>
+</dev.tvrecents.TaskCard>

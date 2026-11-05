@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="config_recentsComponentName" translatable="false">dev.tvrecents/dev.tvrecents.RecentsActivity</string>
+    <!-- 1 is DOUBLE_TAP_HOME_RECENT_SYSTEM_UI. The stock value, 2, only holds the first Home press
+         while PiP is showing, so both presses of a double-tap would go Home. -->
+    <integer name="config_doubleTapOnHomeBehavior">1</integer>
+</resources>

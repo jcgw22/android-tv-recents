@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-java@77dd5b2ce225ea11469928ac317850245a74ae78 # v6.2.0
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Lint shell scripts
+        run: |
+          shellcheck build.sh install.sh uninstall.sh tools/fetch-deps.sh tests/homewatch_test.sh
+          shellcheck -s sh module/service.sh module/post-fs-data.sh
+      - name: Test double-press detection
+        run: tests/homewatch_test.sh
+      - name: Cache build tools
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .tools
+          key: tools-${{ hashFiles('tools/fetch-deps.sh') }}
+      - name: Build
+        run: ./build.sh
+      - name: Verify module
+        run: python3 tests/verify_module.py out/tvrecents-*.zip
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: tvrecents-dev-build
+          path: out/tvrecents-*.zip
+          if-no-files-found: error
