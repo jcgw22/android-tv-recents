@@ -21,7 +21,7 @@ jobs:
       - name: Lint shell scripts
         run: |
           shellcheck build.sh install.sh uninstall.sh tools/fetch-deps.sh tests/homewatch_test.sh
-          shellcheck -s sh module/service.sh module/post-fs-data.sh
+          shellcheck -s sh module/service.sh module/post-fs-data.sh module/customize.sh
       - name: Test double-press detection
         run: tests/homewatch_test.sh
       - name: Cache build tools

@@ -23,5 +23,6 @@
             android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|navigation|uiMode"/>
 
         <receiver android:name=".CaptureReceiver" android:exported="false"/>
+        <receiver android:name=".GuideReceiver" android:exported="false"/>
     </application>
 </manifest>

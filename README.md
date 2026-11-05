@@ -24,6 +24,7 @@ work, but that hasn't been tested. See [docs/TESTING.md](docs/TESTING.md) for ex
 | Key | Action |
 |---|---|
 | Home twice | Open Recents, or close it if it's open |
+| Guide | Open or close Recents (onn `wayne` only for now) |
 | Left / Right | Move between apps (older apps are to the left) |
 | Select | Switch to the app |
 | Down, then Select | Dismiss the app (Up or Back cancels) |
@@ -59,7 +60,7 @@ alone. By hand, delete `/data/adb/modules/tvrecents` from a root shell.
 
 ## Known limits
 
-- An app shows its banner until you've left it with Home at least once. Leaving with Back doesn't
+- An app shows its banner until you've left it with Home or opened Recents with Guide over it. Leaving with Back doesn't
   capture a thumbnail.
 - DRM video should capture as black, so those apps are expected to show their banner.
 - Thumbnails are cleared on reboot.
@@ -67,6 +68,8 @@ alone. By hand, delete `/data/adb/modules/tvrecents` from a root shell.
 - Single Home presses take 300 ms longer, because Android waits to see if a second press follows.
 - Double-pressing Home no longer opens the PiP menu.
 - Other remotes need to send `KEY_HOMEPAGE`.
+- The Guide button only opens Recents on the onn `wayne`, because each device has its own global key
+  table. On that device, Guide no longer goes to Google's launcher.
 
 ## How it works
 
@@ -75,6 +78,9 @@ alone. By hand, delete `/data/adb/modules/tvrecents` from a root shell.
   listens and doesn't consume any keys.
 - **Home key:** a framework overlay sets `config_doubleTapOnHomeBehavior` to 1, so Android holds the
   first press for 300 ms and swallows the second. Some devices only do this while PiP is showing.
+- **Guide key:** a second overlay points `KEYCODE_GUIDE` in `global_keys.xml` at this app, so the key
+  is consumed before apps see it. An overlay replaces the whole table, so `customize.sh` installs
+  it on `wayne` only.
 - **Permissions:** the overlay also sets `config_recentsComponentName`, which grants this app the
   system's `recents` role. The app runs as a privileged system app, added systemlessly by Magisk.
 - **Thumbnails:** Android disables its snapshot cache on TV devices. `takeTaskSnapshot(id, false)`

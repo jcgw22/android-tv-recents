@@ -2,6 +2,30 @@
 
 This records what has been tested for each release, how, and what hasn't been tested.
 
+## 0.1.0-alpha.2
+
+**Device:** same as 0.1.0-alpha.1, on a `0.1.0-alpha.2-dev` build. The app code in this release is
+identical to that build. Only the version numbers and the release signature differ.
+
+**Method:** Guide presses were injected with `sendevent` as `MSC_SCAN 0x0C008D` plus `KEY_PROGRAM`,
+which is how the kernel reports the remote's key map entry. The physical Guide button hasn't been
+tried yet.
+
+### Passed
+
+- Guide opens Recents over a running app, and a second Guide closes it
+- A thumbnail is captured when Guide opens Recents
+- Upgrading from an earlier build registers the new receiver and reports the new version
+- Live global key table matches the stock table on all 20 keys except GUIDE
+- Double-Home, Back and single Home still work, with no crashes logged
+
+### Not tested
+
+- The physical Guide button
+- Guide with the screen off
+- Whether apps ever see the Guide key: it's consumed by the system's global key table
+- `customize.sh` skipping the Guide overlay on a device other than `wayne`
+
 ## 0.1.0-alpha.1
 
 **Device:** onn 4K Streaming Device (`wayne`), Android 14 (`UKRB.251217.001.A1`), 32-bit

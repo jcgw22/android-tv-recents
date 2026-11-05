@@ -14,6 +14,8 @@ REQUIRED = [
     "META-INF/com/google/android/updater-script",
     "system/priv-app/TvRecents/TvRecents.apk",
     "system/product/overlay/TvRecentsFrameworkOverlay.apk",
+    "system/product/overlay/TvRecentsGuideOverlay.apk",
+    "customize.sh",
     "system/etc/permissions/privapp-permissions-tvrecents.xml",
     "system/etc/sysconfig/tvrecents-hiddenapi.xml",
 ]
@@ -54,6 +56,7 @@ def main():
 
     check_apk(module.read("system/priv-app/TvRecents/TvRecents.apk"), "app", True)
     check_apk(module.read("system/product/overlay/TvRecentsFrameworkOverlay.apk"), "overlay", False)
+    check_apk(module.read("system/product/overlay/TvRecentsGuideOverlay.apk"), "guide overlay", False)
     print(f"ok: {sys.argv[1]} ({prop['version']})")
 
 

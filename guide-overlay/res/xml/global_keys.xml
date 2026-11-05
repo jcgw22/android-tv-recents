@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- An overlay replaces this whole file, so it repeats the table from OnnDroidOverlay.apk on the onn
+     wayne, with only the GUIDE entry changed. customize.sh installs it on that device only,
+     because other devices have their own tables. -->
+<global_keys version="1">
+    <key component="com.android.tv.globalkeyhandler/.GlobalKeyReceiver" dispatchWhenNonInteractive="true" keyCode="KEYCODE_F1"/>
+    <key component="com.android.tv.globalkeyhandler/.GlobalKeyReceiver" dispatchWhenNonInteractive="true" keyCode="KEYCODE_F2"/>
+    <key component="com.android.tv.globalkeyhandler/.GlobalKeyReceiver" dispatchWhenNonInteractive="true" keyCode="KEYCODE_F3"/>
+    <key component="com.android.tv.globalkeyhandler/.GlobalKeyReceiver" dispatchWhenNonInteractive="true" keyCode="KEYCODE_F4"/>
+    <key component="com.android.tv.globalkeyhandler/.GlobalKeyReceiver" keyCode="KEYCODE_SETTINGS"/>
+    <key component="com.android.tv.globalkeyhandler/.GlobalKeyReceiver" keyCode="KEYCODE_NOTIFICATION"/>
+    <key component="com.android.tv.globalkeyhandler/.GlobalKeyReceiver" keyCode="KEYCODE_PAIRING"/>
+    <key component="com.android.tv.globalkeyhandler/.GlobalKeyReceiver" keyCode="KEYCODE_F6"/>
+    <key component="com.gretzky.GlobalKey/.GlobalKeyReceiver" dispatchWhenNonInteractive="true" keyCode="KEYCODE_F12"/>
+    <key component="com.android.tv.globalkeyhandler/.GlobalKeyReceiver" dispatchWhenNonInteractive="true" keyCode="KEYCODE_BUTTON_4"/>
+    <key component="com.google.android.apps.tv.launcherx/.remotecontrol.GlobalKeyListener_Receiver" dispatchWhenNonInteractive="true" keyCode="KEYCODE_BUTTON_3"/>
+    <key component="com.gretzky.GlobalKey/.GlobalKeyReceiver" dispatchWhenNonInteractive="true" keyCode="KEYCODE_BUTTON_9"/>
+    <key component="com.gretzky.GlobalKey/.GlobalKeyReceiver" dispatchWhenNonInteractive="true" keyCode="KEYCODE_BUTTON_10"/>
+    <key component="com.android.tv.globalkeyhandler/.GlobalKeyReceiver" dispatchWhenNonInteractive="true" keyCode="KEYCODE_BUTTON_6"/>
+    <key component="com.gretzky.GlobalKey/.GlobalKeyReceiver" dispatchWhenNonInteractive="true" keyCode="KEYCODE_BUTTON_8"/>
+    <key component="com.gretzky.GlobalKey/.GlobalKeyReceiver" dispatchWhenNonInteractive="true" keyCode="KEYCODE_BUTTON_11"/>
+    <key component="dev.tvrecents/.GuideReceiver" keyCode="KEYCODE_GUIDE"/>
+    <key component="com.google.android.apps.tv.launcherx/.remotecontrol.GlobalKeyListener_Receiver" keyCode="KEYCODE_PROFILE_SWITCH"/>
+    <key component="com.google.android.apps.tv.launcherx/.remotecontrol.GlobalKeyListener_Receiver" dispatchWhenNonInteractive="true" keyCode="KEYCODE_MACRO_1"/>
+    <key component="com.google.android.apps.tv.launcherx/.remotecontrol.GlobalKeyListener_Receiver" dispatchWhenNonInteractive="true" keyCode="KEYCODE_FEATURED_APP_1"/>
+</global_keys>

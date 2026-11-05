@@ -20,7 +20,7 @@ FRAMEWORK="$TOOLS/android-all.jar"
 VERSION_ARGS=(--version-code "$VERSION_CODE" --version-name "$VERSION")
 
 rm -rf "$OUT"
-mkdir -p "$OUT"/{app/gen,app/classes,overlay,sign}
+mkdir -p "$OUT"/{app/gen,app/classes,sign}
 
 if [ -z "${SIGNING_KEYSTORE:-}" ]; then
     export SIGNING_KEYSTORE="$ROOT/keys/dev.p12" SIGNING_PASSWORD=development
@@ -54,18 +54,25 @@ java -cp "$TOOLS/dalvik-dx.jar" com.android.dx.command.Main --dex --min-sdk-vers
 (cd "$OUT/app" && zip -q -0 unsigned.apk classes.dex)
 sign "$OUT/app/unsigned.apk" "$OUT/TvRecents.apk"
 
-# Framework overlay
-"$AAPT2" compile --dir "$ROOT/overlay/res" -o "$OUT/overlay/res.zip"
-"$AAPT2" link -o "$OUT/overlay/unsigned.apk" -I "$FRAMEWORK" \
-    --manifest "$ROOT/overlay/AndroidManifest.xml" --min-sdk-version 34 --target-sdk-version 34 \
-    "${VERSION_ARGS[@]}" --no-resource-removal "$OUT/overlay/res.zip"
-sign "$OUT/overlay/unsigned.apk" "$OUT/TvRecentsFrameworkOverlay.apk"
+# Framework overlays
+build_overlay() {
+    local dir="$1" apk="$2"
+    mkdir -p "$OUT/$dir"
+    "$AAPT2" compile --dir "$ROOT/$dir/res" -o "$OUT/$dir/res.zip"
+    "$AAPT2" link -o "$OUT/$dir/unsigned.apk" -I "$FRAMEWORK" \
+        --manifest "$ROOT/$dir/AndroidManifest.xml" --min-sdk-version 34 --target-sdk-version 34 \
+        "${VERSION_ARGS[@]}" --no-resource-removal "$OUT/$dir/res.zip"
+    sign "$OUT/$dir/unsigned.apk" "$OUT/$apk"
+}
+build_overlay overlay TvRecentsFrameworkOverlay.apk
+build_overlay guide-overlay TvRecentsGuideOverlay.apk
 
 # Magisk module
 cp -R "$ROOT/module" "$OUT/module"
 mkdir -p "$OUT/module/system/priv-app/TvRecents" "$OUT/module/system/product/overlay"
 cp "$OUT/TvRecents.apk" "$OUT/module/system/priv-app/TvRecents/TvRecents.apk"
-cp "$OUT/TvRecentsFrameworkOverlay.apk" "$OUT/module/system/product/overlay/"
+cp "$OUT/TvRecentsFrameworkOverlay.apk" "$OUT/TvRecentsGuideOverlay.apk" \
+    "$OUT/module/system/product/overlay/"
 cp "$ROOT/LICENSE" "$ROOT/NOTICE" "$OUT/module/"
 ZIP="$OUT/tvrecents-$VERSION.zip"
 (cd "$OUT/module" && zip -q -r -X "$ZIP" . -x '.DS_Store' '*/.DS_Store')

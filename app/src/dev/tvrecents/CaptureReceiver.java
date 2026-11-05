@@ -8,8 +8,10 @@ import android.content.Intent;
 /** Fired by homewatch on the first Home press, while the app being left is still on screen. */
 public final class CaptureReceiver extends BroadcastReceiver {
     @Override public void onReceive(Context context, Intent intent) {
-        final PendingResult result = goAsync();
-        final Context app = context.getApplicationContext();
+        capture(context.getApplicationContext(), goAsync());
+    }
+
+    static void capture(final Context app, final PendingResult result) {
         new Thread(new Runnable() {
             @Override public void run() {
                 try {
